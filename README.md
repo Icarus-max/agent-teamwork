@@ -6,7 +6,9 @@
 
 Windows 请在 Git for Windows 的 **Git Bash** 中执行下方命令。需要 Python 3.8+（`python`）、Codex CLI（优先使用 PATH 中的 `codex.exe`）和 CC Switch。无需 jq 或管理员权限。PowerShell 中可用 `& "$HOME/.local/bin/team-log.cmd" list` 查看日志。
 
-Linux 适用于 Ubuntu 和带 GNU 工具的 Linux。先安装 Codex CLI 和 CC Switch，配置好模型目录和本地代理。详见[使用说明](使用说明.txt)。
+Ubuntu 和其他 Linux 发行版需要 Bash、Python 3、jq 和 GNU 工具。
+
+两种系统都需先配置 CC Switch 的模型目录和本地代理。安装、派工验证和更新步骤见[使用说明](使用说明.md)。
 
 ```bash
 git clone https://github.com/Icarus-max/agent-teamwork.git
