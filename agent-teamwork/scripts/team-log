@@ -9,13 +9,17 @@ case ${1:-} in
           printf '%s  ' "$(basename "${logs[i]}" .log)"
           head -n 1 "${logs[i]}"
         done; exit ;;
-  live|show|'') ;;
-  *) echo "team-log [list | live [ID] | show [ID]]"; exit 2 ;;
+  usage|live|show|'') ;;
+  *) echo "team-log [list | usage [ID] | live [ID] | show [ID]]"; exit 2 ;;
 esac
 file=${logs[-1]}
 if [[ -n ${2:-} ]]; then
   [[ $2 =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
   file="$dir/$2.log"
+fi
+if [[ ${1:-} == usage ]]; then
+  grep '^Token  ' "$file" | tail -1 || echo "暂无统计"
+  exit
 fi
 if [[ ${1:-} == live ]]; then exec tail -n +1 -f -- "$file"; fi
 cat -- "$file"

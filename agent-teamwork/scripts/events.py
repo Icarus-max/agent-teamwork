@@ -12,6 +12,7 @@ def clean(value):
 def show(message):
     print(datetime.datetime.now().strftime('[%H:%M:%S]'), clean(message), flush=True)
 
+totals = {}
 started = set()
 for line in sys.stdin:
     try:
@@ -21,7 +22,16 @@ for line in sys.stdin:
     kind = event.get('type')
     item = event.get('item') or {}
     action = item.get('type')
-    if kind in ('turn.failed', 'error'):
+    if kind == 'turn.completed' and len(sys.argv) > 1:
+        usage = event.get('usage') or {}
+        for field in ('input_tokens', 'cached_input_tokens', 'output_tokens', 'reasoning_output_tokens'):
+            value = usage.get(field)
+            if type(value) is int and value >= 0:
+                totals[field] = totals.get(field, 0) + value
+        if totals:
+            with open(sys.argv[1], 'w', encoding='utf-8') as report:
+                print('Token ', ' '.join(f'{k}={v}' for k, v in totals.items()), file=report)
+    elif kind in ('turn.failed', 'error'):
         show('错误 ' + str(event.get('message') or (event.get('error') or {}).get('message', '')))
     elif kind in ('item.started', 'item.completed'):
         done = kind == 'item.completed'
