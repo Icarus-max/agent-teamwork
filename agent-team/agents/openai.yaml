@@ -1,0 +1,6 @@
+interface:
+  display_name: "多模型分工"
+  short_description: "由当前会话模型规划和验收，按任务选择或指定一个或多个执行模型"
+  default_prompt: "用 $agent-team 规划任务，按我说的代理商和模型简称指派模型执行并验收结果。"
+policy:
+  allow_implicit_invocation: true

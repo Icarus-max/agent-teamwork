@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+dir="${XDG_STATE_HOME:-$HOME/.local/state}/agent-team"
+shopt -s nullglob
+logs=("$dir"/*.log)
+(( ${#logs[@]} )) || { echo "暂无任务记录"; exit 0; }
+case ${1:-} in
+  list) for ((i=${#logs[@]}-1;i>=0;i--)); do
+          printf '%s  ' "$(basename "${logs[i]}" .log)"
+          head -n 1 "${logs[i]}"
+        done; exit ;;
+  live|show|'') ;;
+  *) echo "team-log [list | live [ID] | show [ID]]"; exit 2 ;;
+esac
+file=${logs[-1]}
+if [[ -n ${2:-} ]]; then
+  [[ $2 =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
+  file="$dir/$2.log"
+fi
+if [[ ${1:-} == live ]]; then exec tail -n +1 -f -- "$file"; fi
+cat -- "$file"
