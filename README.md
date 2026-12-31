@@ -7,7 +7,7 @@
 适用于 Ubuntu 和带 GNU 工具的 Linux。先安装 Codex CLI 和 CC Switch，配置好模型目录和本地代理。详见[使用说明](使用说明.txt)。
 
 ```bash
-gh repo clone Icarus-520-max/agent-teamwork
+git clone https://github.com/Icarus-max/agent-teamwork.git
 cd agent-teamwork
 bash install.sh
 ```
