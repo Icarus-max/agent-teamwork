@@ -8,5 +8,5 @@ $CODEX_HOME/cc-switch-model-catalog.json（默认 ~/.codex 下）。
 例如“请指挥 CC Switch 里 NewAPI 的 DeepSeek 执行 uname -m 并汇报结果”。
 按目标机器实际配置替换代理商和模型。任务片段和命令输出可能发送给选中的服务商。
 ~/.local/bin/team-log live 实时跟踪，list 查看任务，show 查看最近记录。
-日志可能含项目内容，保存在 ~/.local/state/agent-team 或 XDG_STATE_HOME 下。
+日志可能含项目内容，保存在 ~/.local/state/agent-teamwork 或 XDG_STATE_HOME 下。
 若重复安装，先备份并移走同名技能目录及 team-log 链接。安装程序不会覆盖旧版本。

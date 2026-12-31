@@ -1,6 +1,6 @@
 ---
-name: agent-team
-description: 用户明确要求当前模型指挥、派给或让 CC Switch（ccwitch、ccs）中的代理商模型干活时使用，支持口语、别名和模糊型号。也可用 $agent-team。普通任务、讨论和配置查询不触发派工。
+name: agent-teamwork
+description: 用户明确要求当前模型指挥、派给或让 CC Switch（ccwitch、ccs）中的代理商模型干活时使用，支持口语、别名和模糊型号。也可用 $agent-teamwork。普通任务、讨论和配置查询不触发派工。
 ---
 
 仅当用户明确要求本次派工时执行。自然语言命令即可，无需技能名或精确 ID。安装、咨询、列出技能、举例或只要方案时不要派工。后续独立任务需要重新授权。

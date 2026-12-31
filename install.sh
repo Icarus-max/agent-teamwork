@@ -7,14 +7,14 @@ for dep in codex jq python3 timeout realpath sed mktemp; do
   command -v "$dep" >/dev/null || { echo "缺少 $dep"; exit 1; }
 done
 root=${CODEX_HOME:-$HOME/.codex}
-dest="$root/skills/agent-team"
+dest="$root/skills/agent-teamwork"
 bin="$HOME/.local/bin/team-log"
 for path in "$dest" "$bin"; do
   if [[ -e $path || -L $path ]]; then echo "已存在，未覆盖 $path"; exit 1; fi
 done
 mkdir -p "$root/skills" "$HOME/.local/bin"
 mkdir "$dest"
-cp -R agent-team/. "$dest/"
+cp -R agent-teamwork/. "$dest/"
 sed -i "s/127.0.0.1:15721/127.0.0.1:$port/g" "$dest/scripts/worker.sh"
 chmod +x "$dest/scripts/team-log" "$dest/scripts/worker.sh"
 ln -s "$dest/scripts/team-log" "$bin"

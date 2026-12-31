@@ -7,8 +7,8 @@
 适用于 Ubuntu 和带 GNU 工具的 Linux。先安装 Codex CLI 和 CC Switch，配置好模型目录和本地代理。详见[使用说明](使用说明.txt)。
 
 ```bash
-gh repo clone Icarus-520-max/agent-team
-cd agent-team
+gh repo clone Icarus-520-max/agent-teamwork
+cd agent-teamwork
 bash install.sh
 ```
 
@@ -16,7 +16,7 @@ bash install.sh
 
 ## 使用
 
-重新打开 Codex 会话，按实际配置发出指令，也可以直接调用 `$agent-team`。
+重新打开 Codex 会话，按实际配置发出指令，也可以直接调用 `$agent-teamwork`。
 
 > 让 NewAPI 的 DeepSeek 在临时副本里修复这个函数并跑测试，你来验收。
 

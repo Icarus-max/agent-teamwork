@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-dir="${XDG_STATE_HOME:-$HOME/.local/state}/agent-team"
+dir="${XDG_STATE_HOME:-$HOME/.local/state}/agent-teamwork"
 shopt -s nullglob
 logs=("$dir"/*.log)
 (( ${#logs[@]} )) || { echo "暂无任务记录"; exit 0; }

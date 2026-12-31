@@ -17,7 +17,7 @@ task=$(cat)
 [[ -n "${task//[[:space:]]/}" ]] || exit 2
 filter="$(dirname "$(realpath "$0")")/events.py"
 umask 077
-dir="${XDG_STATE_HOME:-$HOME/.local/state}/agent-team"
+dir="${XDG_STATE_HOME:-$HOME/.local/state}/agent-teamwork"
 mkdir -p "$dir"
 log=$(mktemp "$dir/$(date +%Y%m%d-%H%M%S-%N)-XXXXXX.log")
 id=$(basename "$log" .log)
