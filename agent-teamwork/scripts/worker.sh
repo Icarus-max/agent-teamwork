@@ -36,7 +36,7 @@ case ${1:-} in
 esac
 if [[ ${1:-} == --session ]]; then
   [[ $# == 2 && $mode == normal ]] || exit 2
-  route=$("$py" "$(dirname "$(realpath "$0")")/session.py" route)
+  route=$("$py" "$(dirname "$(realpath "$0")")/session.py" route | tr -d '\r')
   IFS=$'\t' read -r mode selected <<< "$route"
   set -- "$selected" "$2"
 fi
