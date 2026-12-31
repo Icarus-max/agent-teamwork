@@ -1,0 +1,2 @@
+*.sh text eol=lf
+agent-teamwork/scripts/team-log text eol=lf
